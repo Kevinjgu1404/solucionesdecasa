@@ -7,7 +7,7 @@ keywords:
   - "arreglar una cremallera"
   - "pequeños arreglos"
   - "trucos para casa"
-image: "/images/arreglos.svg"
+image: "/images/articles/arreglar-cremallera-atasca-se-sale.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo arreglar una cremallera que se atasca o se sale"
 readTime: 9
 schemaType: HowTo

@@ -7,7 +7,7 @@ keywords:
   - "quitar moho de la silicona del baño"
   - "limpieza doméstica"
   - "trucos para casa"
-image: "/images/limpieza.svg"
+image: "/images/articles/quitar-moho-silicona-bano.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo quitar el moho de la silicona del baño de forma definitiva"
 readTime: 9
 schemaType: HowTo

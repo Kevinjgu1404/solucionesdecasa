@@ -7,7 +7,7 @@ keywords:
   - "cómo saber si un huevo está fresco"
   - "cocina práctica"
   - "trucos para casa"
-image: "/images/cocina.svg"
+image: "/images/articles/saber-huevo-fresco-mal-estado.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo saber si un huevo está fresco o en mal estado"
 readTime: 9
 schemaType: HowTo

@@ -7,7 +7,7 @@ keywords:
   - "organizar cables y cargadores"
   - "organización del hogar"
   - "trucos para casa"
-image: "/images/organizacion.svg"
+image: "/images/articles/organizar-cables-cargadores-casa.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo organizar los cables y cargadores de casa de forma sencilla"
 readTime: 9
 schemaType: HowTo

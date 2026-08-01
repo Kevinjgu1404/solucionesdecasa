@@ -7,7 +7,7 @@ keywords:
   - "nevera hace ruido o no enfría bien"
   - "pequeños arreglos"
   - "trucos para casa"
-image: "/images/arreglos.svg"
+image: "/images/articles/nevera-ruido-no-enfria.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Por qué mi nevera hace ruido o no enfría bien: causas y soluciones caseras"
 readTime: 9
 schemaType: HowTo

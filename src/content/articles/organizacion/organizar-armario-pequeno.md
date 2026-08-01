@@ -7,7 +7,7 @@ keywords:
   - "organizar un armario pequeño"
   - "organización del hogar"
   - "trucos para casa"
-image: "/images/organizacion.svg"
+image: "/images/articles/organizar-armario-pequeno.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo organizar un armario pequeño para aprovechar todo el espacio"
 readTime: 9
 schemaType: HowTo

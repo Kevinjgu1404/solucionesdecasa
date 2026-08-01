@@ -7,7 +7,7 @@ keywords:
   - "conservar verduras frescas más tiempo"
   - "cocina práctica"
   - "trucos para casa"
-image: "/images/cocina.svg"
+image: "/images/articles/conservar-verduras-frescas-mas-tiempo.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo conservar las verduras frescas más tiempo en la nevera"
 readTime: 9
 schemaType: HowTo

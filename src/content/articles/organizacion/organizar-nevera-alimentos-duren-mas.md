@@ -7,7 +7,7 @@ keywords:
   - "organizar la nevera"
   - "organización del hogar"
   - "trucos para casa"
-image: "/images/organizacion.svg"
+image: "/images/articles/organizar-nevera-alimentos-duren-mas.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo organizar la nevera para que los alimentos duren más"
 readTime: 9
 schemaType: HowTo

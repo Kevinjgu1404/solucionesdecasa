@@ -7,7 +7,7 @@ keywords:
   - "quitar maquillaje de la almohada"
   - "limpieza doméstica"
   - "trucos para casa"
-image: "/images/limpieza.svg"
+image: "/images/articles/quitar-maquillaje-almohada-manchas-tela.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo quitar el maquillaje de la almohada y otras manchas difíciles de tela"
 readTime: 9
 schemaType: HowTo

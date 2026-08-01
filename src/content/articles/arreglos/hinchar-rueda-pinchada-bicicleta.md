@@ -7,7 +7,7 @@ keywords:
   - "hinchar una rueda pinchada de bicicleta"
   - "pequeños arreglos"
   - "trucos para casa"
-image: "/images/arreglos.svg"
+image: "/images/articles/hinchar-rueda-pinchada-bicicleta.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo hinchar una rueda pinchada de bicicleta sin ir al taller"
 readTime: 9
 schemaType: HowTo

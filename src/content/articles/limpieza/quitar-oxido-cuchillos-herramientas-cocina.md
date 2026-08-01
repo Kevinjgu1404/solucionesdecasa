@@ -7,7 +7,7 @@ keywords:
   - "quitar óxido de cuchillos"
   - "limpieza doméstica"
   - "trucos para casa"
-image: "/images/limpieza.svg"
+image: "/images/articles/quitar-oxido-cuchillos-herramientas-cocina.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo quitar el óxido de cuchillos y herramientas de cocina"
 readTime: 9
 schemaType: HowTo

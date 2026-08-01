@@ -7,7 +7,7 @@ keywords:
   - "organizar una cocina pequeña"
   - "organización del hogar"
   - "trucos para casa"
-image: "/images/organizacion.svg"
+image: "/images/articles/organizar-cocina-poco-espacio.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Trucos para organizar la cocina cuando tienes poco espacio"
 readTime: 9
 schemaType: HowTo

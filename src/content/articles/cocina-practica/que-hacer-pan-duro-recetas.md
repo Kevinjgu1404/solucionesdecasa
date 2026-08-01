@@ -7,7 +7,7 @@ keywords:
   - "qué hacer con pan duro"
   - "cocina práctica"
   - "trucos para casa"
-image: "/images/cocina.svg"
+image: "/images/articles/que-hacer-pan-duro-recetas.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Qué hacer con pan duro: 5 recetas para aprovecharlo"
 readTime: 9
 schemaType: HowTo

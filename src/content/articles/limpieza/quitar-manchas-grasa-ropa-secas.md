@@ -7,7 +7,7 @@ keywords:
   - "quitar manchas de grasa de la ropa"
   - "limpieza doméstica"
   - "trucos para casa"
-image: "/images/limpieza.svg"
+image: "/images/articles/quitar-manchas-grasa-ropa-secas.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo quitar manchas de grasa de la ropa, incluso si ya se han secado"
 readTime: 9
 schemaType: HowTo

@@ -43,6 +43,14 @@ export const navItems = [
   { label: "Contacto", href: "/contacto" },
 ];
 
+// Rellenar con las URLs reales cuando existan las cuentas; hasta entonces
+// el bloque de redes sociales del footer permanece oculto.
+export const socialLinks = {
+  instagram: "",
+  pinterest: "",
+  youtube: "",
+} satisfies Record<string, string>;
+
 export function articleHref(id: string, category: CategoryKey) {
   const slug = id.split("/").at(-1);
   return `/${category}/${slug}`;

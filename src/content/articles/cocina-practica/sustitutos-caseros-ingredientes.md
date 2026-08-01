@@ -7,7 +7,7 @@ keywords:
   - "sustitutos de ingredientes"
   - "cocina práctica"
   - "trucos para casa"
-image: "/images/cocina.svg"
+image: "/images/articles/sustitutos-caseros-ingredientes.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Sustitutos caseros para ingredientes que no tienes en casa"
 readTime: 9
 schemaType: HowTo

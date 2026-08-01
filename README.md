@@ -57,22 +57,22 @@ Copia `.env.example` a `.env` únicamente en local. En Vercel configura:
 | Variable | Uso | Valor inicial |
 | --- | --- | --- |
 | `SITE_URL` | Canonical, sitemap y robots | `https://solucionesdecasa.vercel.app` |
+| `PUBLIC_COOKIEBOT_ID` | ID de dominio de Cookiebot (CMP TCF) | Vacío |
 | `PUBLIC_GA_MEASUREMENT_ID` | Google Analytics tras consentimiento | Vacío |
 | `PUBLIC_ADSENSE_CLIENT_ID` | AdSense tras consentimiento | Vacío |
 
-No actives Analytics ni AdSense hasta revisar los textos legales, completar los datos del titular y configurar una solución de consentimiento adecuada.
+No actives Analytics ni AdSense hasta revisar los textos legales y dar de alta `PUBLIC_COOKIEBOT_ID`.
 
-## Aviso crítico sobre consentimiento y AdSense
+## Consentimiento y AdSense
 
-El gestor incluido bloquea técnicamente Analytics y AdSense hasta que la persona acepte las categorías correspondientes. Es apropiado como prototipo ligero, pero **no es una CMP certificada por Google**.
+La gestión del consentimiento usa [Cookiebot](https://www.cookiebot.com) (plan gratuito, un solo dominio), una CMP certificada por Google y compatible con el TCF de IAB, requisito para servir anuncios de AdSense a usuarios del EEE, Reino Unido o Suiza. Cookiebot bloquea `PUBLIC_GA_MEASUREMENT_ID` y `PUBLIC_ADSENSE_CLIENT_ID` (categorías "statistics" y "marketing") hasta que la persona da su consentimiento explícito.
 
-Google exige actualmente una CMP certificada e integrada con el TCF de IAB para servir anuncios personalizados mediante AdSense a usuarios del EEE, Reino Unido o Suiza. Antes de monetizar:
+Antes de monetizar:
 
-1. Completa `[NOMBRE]`, `[NIF]` y `[DIRECCIÓN]`.
+1. Crea una cuenta gratuita en Cookiebot, da de alta el dominio y define `PUBLIC_COOKIEBOT_ID`.
 2. Obtén revisión legal de Aviso Legal, Privacidad y Cookies.
-3. Configura una CMP certificada desde AdSense o un proveedor certificado.
-4. Actualiza el inventario real de cookies, proveedores y plazos.
-5. Introduce los IDs de Analytics/AdSense solo después de verificar el bloqueo y la revocación.
+3. Actualiza el inventario real de cookies, proveedores y plazos en la página de Cookies.
+4. Introduce los IDs de Analytics/AdSense solo después de verificar el bloqueo y la revocación del consentimiento (botón "Configurar cookies" del pie de página).
 
 Referencias oficiales: [Guía de cookies de la AEPD](https://www.aepd.es/guias/guia-cookies.pdf), [requisitos de consentimiento de Google AdSense](https://support.google.com/adsense/answer/13554020?hl=es) y [LSSI en el BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758).
 
@@ -107,4 +107,4 @@ Cuando compres `solucionesdecasa.com`, añade el dominio en Vercel y cambia `SIT
 
 ## Contenido y límites
 
-Las guías evitan promesas médicas y distinguen mantenimiento doméstico de intervenciones profesionales. Los textos legales son plantillas comentadas y visibles como pendientes de revisión. El formulario de contacto abre el cliente de correo: no existe backend ni se almacenan mensajes.
+Las guías evitan promesas médicas y distinguen mantenimiento doméstico de intervenciones profesionales. Los textos legales son plantillas comentadas y visibles como pendientes de revisión. El formulario de contacto envía por AJAX al endpoint de Formspree configurado en `src/pages/contacto/index.astro`; no hay backend propio.

@@ -1,5 +1,6 @@
 ---
-import { categoryKeys, categories } from "../data";
+import { categoryKeys, categories, socialLinks } from "../data";
+const hasSocialLinks = Object.values(socialLinks).some((url) => url !== "");
 ---
 
 <footer class="site-footer">
@@ -7,11 +8,13 @@ import { categoryKeys, categories } from "../data";
     <div class="footer-brand">
       <a class="brand brand--footer" href="/">Soluciones<span>DeCasa</span></a>
       <p>Ideas que funcionan para hacer la vida en casa más sencilla, ordenada y agradable.</p>
-      <div class="socials" aria-label="Redes sociales">
-        <a href="#" aria-label="Instagram (próximamente)">ig</a>
-        <a href="#" aria-label="Pinterest (próximamente)">p</a>
-        <a href="#" aria-label="YouTube (próximamente)">yt</a>
-      </div>
+      {hasSocialLinks && (
+        <div class="socials" aria-label="Redes sociales">
+          {socialLinks.instagram && <a href={socialLinks.instagram} aria-label="Instagram">ig</a>}
+          {socialLinks.pinterest && <a href={socialLinks.pinterest} aria-label="Pinterest">p</a>}
+          {socialLinks.youtube && <a href={socialLinks.youtube} aria-label="YouTube">yt</a>}
+        </div>
+      )}
     </div>
     <div>
       <h2>Explora</h2>
@@ -37,5 +40,8 @@ import { categoryKeys, categories } from "../data";
   <div class="container footer-bottom">
     <p>© {new Date().getFullYear()} SolucionesDeCasa. Todos los derechos reservados.</p>
     <p>Contenido práctico, explicado con calma.</p>
+  </div>
+  <div class="container footer-ai-notice">
+    <p>Este sitio utiliza contenido e imágenes generados con asistencia de inteligencia artificial, con supervisión editorial. <a href="/sobre-nosotros">Más información</a>.</p>
   </div>
 </footer>

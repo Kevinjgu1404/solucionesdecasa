@@ -7,7 +7,7 @@ keywords:
   - "ordenar el trastero sin gastar dinero"
   - "organización del hogar"
   - "trucos para casa"
-image: "/images/organizacion.svg"
+image: "/images/articles/ordenar-garaje-trastero-sin-gastar.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Ideas para ordenar el garaje o trastero sin gastar dinero"
 readTime: 9
 schemaType: HowTo

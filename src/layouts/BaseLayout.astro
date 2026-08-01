@@ -1,7 +1,6 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import ConsentManager from "../components/ConsentManager.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -23,6 +22,10 @@ const {
 } = Astro.props;
 const absoluteCanonical = new URL(canonical, Astro.site ?? Astro.url.origin);
 const absoluteImage = new URL(image, Astro.site ?? Astro.url.origin);
+
+const cookiebotId = import.meta.env.PUBLIC_COOKIEBOT_ID ?? "";
+const analyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "";
+const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID ?? "";
 ---
 
 <!doctype html>
@@ -43,8 +46,55 @@ const absoluteImage = new URL(image, Astro.site ?? Astro.url.origin);
     <meta property="og:url" content={absoluteCanonical} />
     <meta property="og:image" content={absoluteImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {adsenseId && <meta name="google-adsense-account" content={adsenseId} />}
     <title>{title}</title>
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+    {/*
+      Cookiebot debe ser el primer script del <head>. En modo "auto" bloquea
+      cualquier cookie/script no esencial hasta que la persona usuaria da su
+      consentimiento; es una CMP certificada por Google y compatible con el
+      TCF de IAB, requisito para servir anuncios de AdSense en el EEE/RU/CH.
+    */}
+    {cookiebotId && (
+      <script
+        is:inline
+        id="Cookiebot"
+        src="https://consent.cookiebot.com/uc.js"
+        data-cbid={cookiebotId}
+        data-blockingmode="auto"
+        type="text/javascript"
+      ></script>
+    )}
+
+    {analyticsId && (
+      <>
+        <script
+          is:inline
+          type="text/plain"
+          data-cookieconsent="statistics"
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
+        ></script>
+        <script is:inline type="text/plain" data-cookieconsent="statistics" define:vars={{ analyticsId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { anonymize_ip: true });
+        </script>
+      </>
+    )}
+
+    {adsenseId && (
+      <script
+        is:inline
+        type="text/plain"
+        data-cookieconsent="marketing"
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -53,6 +103,12 @@ const absoluteImage = new URL(image, Astro.site ?? Astro.url.origin);
       <slot />
     </main>
     <Footer />
-    <ConsentManager />
+    <script is:inline>
+      document.querySelectorAll("[data-open-cookie-settings]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (window.Cookiebot) window.Cookiebot.renew();
+        });
+      });
+    </script>
   </body>
 </html>

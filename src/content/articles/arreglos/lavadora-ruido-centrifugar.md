@@ -7,7 +7,7 @@ keywords:
   - "lavadora hace ruido al centrifugar"
   - "pequeños arreglos"
   - "trucos para casa"
-image: "/images/arreglos.svg"
+image: "/images/articles/lavadora-ruido-centrifugar.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Por qué mi lavadora hace ruido al centrifugar y cómo solucionarlo"
 readTime: 9
 schemaType: HowTo

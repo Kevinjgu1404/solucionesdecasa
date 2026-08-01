@@ -7,7 +7,7 @@ keywords:
   - "cristal de ventana roto solución temporal"
   - "pequeños arreglos"
   - "trucos para casa"
-image: "/images/arreglos.svg"
+image: "/images/articles/cristal-ventana-roto-solucion-temporal.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Qué hacer si se me ha roto un cristal de la ventana (solución temporal)"
 readTime: 9
 schemaType: HowTo

@@ -7,7 +7,7 @@ keywords:
   - "eliminar olor a humedad de la ropa"
   - "limpieza doméstica"
   - "trucos para casa"
-image: "/images/limpieza.svg"
+image: "/images/articles/eliminar-olor-humedad-ropa-armarios.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo eliminar el olor a humedad de la ropa y los armarios"
 readTime: 9
 schemaType: HowTo

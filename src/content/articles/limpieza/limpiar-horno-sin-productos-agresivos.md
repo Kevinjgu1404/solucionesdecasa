@@ -7,7 +7,7 @@ keywords:
   - "limpiar el horno sin productos químicos"
   - "limpieza doméstica"
   - "trucos para casa"
-image: "/images/limpieza.svg"
+image: "/images/articles/limpiar-horno-sin-productos-agresivos.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo limpiar el horno sin productos químicos agresivos"
 readTime: 9
 schemaType: HowTo

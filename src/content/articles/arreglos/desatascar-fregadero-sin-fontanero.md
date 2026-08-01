@@ -7,7 +7,7 @@ keywords:
   - "desatascar un fregadero"
   - "pequeños arreglos"
   - "trucos para casa"
-image: "/images/arreglos.svg"
+image: "/images/articles/desatascar-fregadero-sin-fontanero.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Cómo desatascar un fregadero sin llamar al fontanero"
 readTime: 9
 schemaType: HowTo

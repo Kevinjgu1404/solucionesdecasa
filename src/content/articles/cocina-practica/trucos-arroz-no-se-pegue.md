@@ -7,7 +7,7 @@ keywords:
   - "cómo hacer que el arroz no se pegue"
   - "cocina práctica"
   - "trucos para casa"
-image: "/images/cocina.svg"
+image: "/images/articles/trucos-arroz-no-se-pegue.svg"
 imageAlt: "Ilustración de SolucionesDeCasa para la guía: Trucos para que el arroz no se pegue nunca"
 readTime: 9
 schemaType: HowTo
