@@ -58,21 +58,21 @@ Copia `.env.example` a `.env` únicamente en local. En Vercel configura:
 | --- | --- | --- |
 | `SITE_URL` | Canonical, sitemap y robots | `https://solucionesdecasa.vercel.app` |
 | `PUBLIC_COOKIEBOT_ID` | ID de dominio de Cookiebot (CMP TCF) | Vacío |
-| `PUBLIC_GA_MEASUREMENT_ID` | Google Analytics tras consentimiento | Vacío |
+| `PUBLIC_GA_MEASUREMENT_ID` | Google Analytics — **en uso real** | `G-F5LHM10BP7` |
 | `PUBLIC_ADSENSE_CLIENT_ID` | AdSense tras consentimiento | Vacío |
 
-No actives Analytics ni AdSense hasta revisar los textos legales y dar de alta `PUBLIC_COOKIEBOT_ID`.
+`PUBLIC_GA_MEASUREMENT_ID` tiene además un valor de reserva (`G-F5LHM10BP7`) fijado directamente en [src/layouts/BaseLayout.astro](src/layouts/BaseLayout.astro) para que Analytics funcione aunque no se defina la variable en Vercel; solo hace falta declarar la variable si quieres apuntar a otra propiedad (p. ej. en un entorno de staging). No actives AdSense hasta revisar los textos legales y dar de alta `PUBLIC_COOKIEBOT_ID`.
 
-## Consentimiento y AdSense
+## Consentimiento, Analytics y AdSense
 
-La gestión del consentimiento usa [Cookiebot](https://www.cookiebot.com) (plan gratuito, un solo dominio), una CMP certificada por Google y compatible con el TCF de IAB, requisito para servir anuncios de AdSense a usuarios del EEE, Reino Unido o Suiza. Cookiebot bloquea `PUBLIC_GA_MEASUREMENT_ID` y `PUBLIC_ADSENSE_CLIENT_ID` (categorías "statistics" y "marketing") hasta que la persona da su consentimiento explícito.
+La gestión del consentimiento usa [Cookiebot](https://www.cookiebot.com) (plan gratuito, un solo dominio), una CMP certificada por Google y compatible con el TCF de IAB, requisito para servir anuncios de AdSense a usuarios del EEE, Reino Unido o Suiza. Cookiebot bloquea el script de Google Analytics (`type="text/plain" data-cookieconsent="statistics"`) y el de AdSense (`data-cookieconsent="marketing"`) hasta que la persona da su consentimiento explícito para cada categoría.
 
 Antes de monetizar:
 
 1. Crea una cuenta gratuita en Cookiebot, da de alta el dominio y define `PUBLIC_COOKIEBOT_ID`.
 2. Obtén revisión legal de Aviso Legal, Privacidad y Cookies.
 3. Actualiza el inventario real de cookies, proveedores y plazos en la página de Cookies.
-4. Introduce los IDs de Analytics/AdSense solo después de verificar el bloqueo y la revocación del consentimiento (botón "Configurar cookies" del pie de página).
+4. Verifica el bloqueo y la revocación del consentimiento de Analytics (botón "Configurar cookies" del pie de página) e introduce el ID de AdSense solo cuando esté todo revisado.
 
 Referencias oficiales: [Guía de cookies de la AEPD](https://www.aepd.es/guias/guia-cookies.pdf), [requisitos de consentimiento de Google AdSense](https://support.google.com/adsense/answer/13554020?hl=es) y [LSSI en el BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758).
 

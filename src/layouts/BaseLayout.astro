@@ -24,7 +24,7 @@ const absoluteCanonical = new URL(canonical, Astro.site ?? Astro.url.origin);
 const absoluteImage = new URL(image, Astro.site ?? Astro.url.origin);
 
 const cookiebotId = import.meta.env.PUBLIC_COOKIEBOT_ID ?? "";
-const analyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "";
+const analyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "G-F5LHM10BP7";
 const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID ?? "";
 ---
 
