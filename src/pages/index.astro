@@ -1,0 +1,101 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import { categories, categoryKeys } from "../data";
+
+const articles = (await getCollection("articles")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = articles.slice(0, 5);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "SolucionesDeCasa",
+  url: Astro.site,
+  description: "Trucos domésticos y soluciones prácticas para el hogar.",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${Astro.site}?buscar={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+};
+---
+
+<BaseLayout schema={schema}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Soluciones sencillas, casa tranquila</span>
+        <h1>Tu casa tiene arreglo. <em>Te contamos cómo.</em></h1>
+        <p>Trucos claros, pasos que se entienden y soluciones realistas para limpiar, arreglar, ordenar y cocinar sin perder la tarde.</p>
+        <form class="hero-search" role="search" data-search-form>
+          <label class="sr-only" for="home-search">Buscar una solución</label>
+          <input id="home-search" type="search" placeholder="¿Qué necesitas solucionar hoy?" autocomplete="off" data-search-input />
+          <button type="submit" aria-label="Buscar">⌕</button>
+          <p class="search-status" aria-live="polite" data-search-status></p>
+        </form>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-photo"><img src="/images/hero-home.svg" alt="" width="720" height="720" /></div>
+        <div class="floating-note floating-note--one"><span>01</span> Pasos claros</div>
+        <div class="floating-note floating-note--two"><span>✓</span> Probado en casa</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="category-strip" aria-labelledby="categorias-title">
+    <div class="container">
+      <h2 class="sr-only" id="categorias-title">Explora por categoría</h2>
+      <div class="category-grid">
+        {categoryKeys.map((key, index) => (
+          <a class={`category-tile category-tile--${categories[key].color}`} href={`/${key}`}>
+            <small>0{index + 1} · {articles.filter((article) => article.data.category === key).length} soluciones</small>
+            <h2>{categories[key].name}</h2>
+            <p>{categories[key].description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="destacados-title">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Lo más útil ahora</span><h2 id="destacados-title">Soluciones destacadas</h2></div>
+        <a class="text-link" href="/limpieza">Explorar todos los trucos <span>→</span></a>
+      </div>
+      <div class="articles-grid" data-search-results>
+        {featured.map((article, index) => <ArticleCard article={article} featured={index === 0} />)}
+      </div>
+      <p class="empty-search" data-empty-search>No hemos encontrado esa solución entre los destacados. Prueba con “moho”, “armario”, “arroz” o entra en una categoría.</p>
+    </div>
+  </section>
+
+  <section class="trust-band">
+    <div class="container trust-grid">
+      <div class="trust-item"><span>1</span><div><h3>Respuesta primero</h3><p>Empiezas por lo que funciona y después ves todos los detalles.</p></div></div>
+      <div class="trust-item"><span>2</span><div><h3>Sin compras innecesarias</h3><p>Priorizamos herramientas y productos que ya suelen estar en casa.</p></div></div>
+      <div class="trust-item"><span>3</span><div><h3>Con límites claros</h3><p>Te avisamos cuándo una reparación debe hacerla un profesional.</p></div></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-search-form]");
+  const input = document.querySelector<HTMLInputElement>("[data-search-input]");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-search-card]")];
+  const status = document.querySelector<HTMLElement>("[data-search-status]");
+  const empty = document.querySelector<HTMLElement>("[data-empty-search]");
+  function filterCards() {
+    const query = input?.value.trim().toLocaleLowerCase("es") ?? "";
+    let visible = 0;
+    cards.forEach((card) => {
+      const matches = !query || card.dataset.searchText?.includes(query);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    if (status) status.textContent = query ? `${visible} ${visible === 1 ? "resultado" : "resultados"} entre los artículos destacados` : "";
+    if (empty) empty.style.display = query && visible === 0 ? "block" : "none";
+  }
+  input?.addEventListener("input", filterCards);
+  form?.addEventListener("submit", (event) => { event.preventDefault(); filterCards(); });
+</script>

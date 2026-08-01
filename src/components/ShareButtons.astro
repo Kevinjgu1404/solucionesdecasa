@@ -1,0 +1,19 @@
+---
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<div class="share-row" aria-label="Compartir artículo">
+  <span>Comparte este truco</span>
+  <a class="share-button share-button--whatsapp" data-share-whatsapp href="#" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+  <button class="share-button" type="button" data-copy-link>Copiar enlace</button>
+</div>
+<script is:inline define:vars={{ title }}>
+  const whatsapp = document.querySelector("[data-share-whatsapp]");
+  const copyButton = document.querySelector("[data-copy-link]");
+  if (whatsapp) whatsapp.href = `https://wa.me/?text=${encodeURIComponent(`${title} — ${window.location.href}`)}`;
+  copyButton?.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(window.location.href);
+    copyButton.textContent = "Enlace copiado";
+    setTimeout(() => copyButton.textContent = "Copiar enlace", 1800);
+  });
+</script>

@@ -1,0 +1,41 @@
+---
+import { categoryKeys, categories } from "../data";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/">Soluciones<span>DeCasa</span></a>
+      <p>Ideas que funcionan para hacer la vida en casa más sencilla, ordenada y agradable.</p>
+      <div class="socials" aria-label="Redes sociales">
+        <a href="#" aria-label="Instagram (próximamente)">ig</a>
+        <a href="#" aria-label="Pinterest (próximamente)">p</a>
+        <a href="#" aria-label="YouTube (próximamente)">yt</a>
+      </div>
+    </div>
+    <div>
+      <h2>Explora</h2>
+      <ul>{categoryKeys.map((key) => <li><a href={`/${key}`}>{categories[key].name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>La web</h2>
+      <ul>
+        <li><a href="/sobre-nosotros">Sobre nosotros</a></li>
+        <li><a href="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/aviso-legal">Aviso legal</a></li>
+        <li><a href="/privacidad">Privacidad</a></li>
+        <li><a href="/cookies">Cookies</a></li>
+        <li><button class="text-button" type="button" data-open-cookie-settings>Configurar cookies</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} SolucionesDeCasa. Todos los derechos reservados.</p>
+    <p>Contenido práctico, explicado con calma.</p>
+  </div>
+</footer>

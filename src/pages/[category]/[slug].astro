@@ -1,0 +1,85 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ReadingProgress from "../../components/ReadingProgress.astro";
+import ShareButtons from "../../components/ShareButtons.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { articleHref, categories, type CategoryKey } from "../../data";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return articles.map((article) => ({
+    params: { category: article.data.category, slug: article.id.split("/").at(-1) },
+    props: { article },
+  }));
+}
+interface Props { article: CollectionEntry<"articles">; }
+const { article } = Astro.props as Props;
+const { Content, headings } = await render(article);
+const category = categories[article.data.category];
+const allArticles = await getCollection("articles");
+const related = allArticles
+  .filter((item) => item.id !== article.id && item.data.category === article.data.category)
+  .slice(0, 3);
+const canonical = articleHref(article.id, article.data.category as CategoryKey);
+const schema = article.data.schemaType === "HowTo" ? {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: article.data.title,
+  description: article.data.description,
+  image: new URL(article.data.image, Astro.site),
+  datePublished: article.data.date.toISOString(),
+  totalTime: `PT${article.data.readTime}M`,
+  supply: article.data.keywords.slice(1).map((name) => ({ "@type": "HowToSupply", name })),
+  step: headings.filter((heading) => heading.depth === 2 && !heading.text.includes("Ficha SEO")).map((heading, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: heading.text,
+    url: new URL(`${canonical}#${heading.slug}`, Astro.site),
+  })),
+} : {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.data.title,
+  description: article.data.description,
+  image: new URL(article.data.image, Astro.site),
+  datePublished: article.data.date.toISOString(),
+  author: { "@type": "Organization", name: "SolucionesDeCasa" },
+  publisher: { "@type": "Organization", name: "SolucionesDeCasa" },
+};
+---
+
+<BaseLayout title={`${article.data.title} | SolucionesDeCasa`} description={article.data.description} image={article.data.image} canonical={canonical} schema={schema}>
+  <ReadingProgress />
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <a class={`category-pill category-pill--${category.color}`} style="position:static;display:inline-block" href={`/${article.data.category}`}>{category.name}</a>
+      <h1>{article.data.title}</h1>
+      <p class="article-deck">{article.data.description}</p>
+      <div class="article-meta">
+        <span>Por el equipo de SolucionesDeCasa</span>
+        <time datetime={article.data.date.toISOString()}>{article.data.date.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}</time>
+        <span>{article.data.readTime} min de lectura</span>
+      </div>
+    </div>
+    <figure class="article-cover"><img src={article.data.image} alt={article.data.imageAlt} width="1080" height="540" /></figure>
+  </header>
+
+  <div class="article-shell">
+    <article class="article-content">
+      <Content />
+      <ShareButtons title={article.data.title} />
+    </article>
+    <aside class="article-aside" aria-label="En este artículo">
+      <strong>En esta guía</strong>
+      {headings.filter((heading) => heading.depth === 2).map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+    </aside>
+  </div>
+
+  <section class="related" aria-labelledby="related-title">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Sigue resolviendo</span><h2 id="related-title">También te puede ayudar</h2></div></div>
+      <div class="articles-grid">{related.map((item) => <ArticleCard article={item} />)}</div>
+    </div>
+  </section>
+</BaseLayout>

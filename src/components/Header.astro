@@ -1,0 +1,36 @@
+---
+import { navItems } from "../data";
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="/" aria-label="SolucionesDeCasa, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36"><path d="M5 17.2 18 6l13 11.2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M13 31V20h10v11M23.5 12.4c-4.5.4-7.4 2.6-8.6 6.7 4.5.5 7.9-1.7 8.6-6.7Z"/></svg>
+      </span>
+      <span>Soluciones<span>DeCasa</span></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Abrir menú</span>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+      {navItems.map((item) => (
+        <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>(".site-nav");
+  button?.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+    nav?.classList.toggle("is-open", !open);
+  });
+</script>

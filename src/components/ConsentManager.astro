@@ -1,0 +1,122 @@
+---
+const analyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "";
+const adsenseId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID ?? "";
+---
+
+<!--
+  Los textos legales y de consentimiento son una plantilla inicial. Deben revisarse
+  con asesoramiento profesional y completarse con los datos fiscales reales antes
+  de operar comercialmente o activar Google Analytics/AdSense.
+-->
+<section class="cookie-banner" data-cookie-banner hidden aria-label="Preferencias de cookies">
+  <div>
+    <span class="eyebrow">Tu privacidad, sin letra pequeña</span>
+    <h2>¿Nos das permiso para usar cookies?</h2>
+    <p>Las técnicas hacen funcionar la web. Las analíticas y publicitarias solo se activan si tú quieres.</p>
+  </div>
+  <div class="cookie-actions">
+    <button class="button button--primary" type="button" data-consent="all">Aceptar todo</button>
+    <button class="button button--primary button--reject" type="button" data-consent="essential">Rechazar no esenciales</button>
+    <button class="button button--ghost" type="button" data-cookie-configure>Configurar</button>
+  </div>
+</section>
+
+<dialog class="cookie-dialog" data-cookie-dialog aria-labelledby="cookie-dialog-title">
+  <form method="dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">Control de privacidad</span>
+        <h2 id="cookie-dialog-title">Configura tus cookies</h2>
+      </div>
+      <button class="icon-button" value="cancel" aria-label="Cerrar">×</button>
+    </div>
+    <div class="cookie-option">
+      <div><strong>Técnicas</strong><p>Imprescindibles para recordar tus preferencias y mantener la web segura.</p></div>
+      <span class="always-on">Siempre activas</span>
+    </div>
+    <label class="cookie-option">
+      <div><strong>Analíticas</strong><p>Nos ayudan a entender el uso de la web mediante Google Analytics.</p></div>
+      <input type="checkbox" name="analytics" />
+    </label>
+    <label class="cookie-option">
+      <div><strong>Publicitarias</strong><p>Permiten mostrar y medir publicidad de Google AdSense.</p></div>
+      <input type="checkbox" name="ads" />
+    </label>
+    <div class="dialog-actions">
+      <button class="button button--secondary" value="essential" data-save-essential>Solo necesarias</button>
+      <button class="button button--primary" value="save" data-save-preferences>Guardar preferencias</button>
+    </div>
+  </form>
+</dialog>
+
+<script is:inline define:vars={{ analyticsId, adsenseId }}>
+  const storageKey = "sdc-cookie-consent-v1";
+  const banner = document.querySelector("[data-cookie-banner]");
+  const dialog = document.querySelector("[data-cookie-dialog]");
+
+  function injectScript(id, src, attributes = {}) {
+    if (!id || document.getElementById(id)) return;
+    const script = document.createElement("script");
+    script.id = id;
+    script.src = src;
+    script.async = true;
+    Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
+    document.head.appendChild(script);
+  }
+
+  function activateServices(consent) {
+    if (consent.analytics && analyticsId) {
+      injectScript("sdc-google-analytics", `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsId)}`);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", analyticsId, { anonymize_ip: true });
+    }
+    if (consent.ads && adsenseId) {
+      injectScript(
+        "sdc-google-adsense",
+        `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseId)}`,
+        { crossorigin: "anonymous" }
+      );
+    }
+  }
+
+  function saveConsent(consent) {
+    localStorage.setItem(storageKey, JSON.stringify({ ...consent, savedAt: Date.now() }));
+    banner.hidden = true;
+    dialog.close();
+    activateServices(consent);
+    window.dispatchEvent(new CustomEvent("sdc:consent", { detail: consent }));
+  }
+
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+  if (saved) activateServices(saved);
+  else banner.hidden = false;
+
+  document.querySelectorAll("[data-consent]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const all = button.dataset.consent === "all";
+      saveConsent({ analytics: all, ads: all });
+    });
+  });
+  document.querySelectorAll("[data-cookie-configure], [data-open-cookie-settings]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const current = saved || {};
+      dialog.querySelector('[name="analytics"]').checked = Boolean(current.analytics);
+      dialog.querySelector('[name="ads"]').checked = Boolean(current.ads);
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector("[data-save-essential]")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    saveConsent({ analytics: false, ads: false });
+  });
+  dialog.querySelector("[data-save-preferences]")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    saveConsent({
+      analytics: dialog.querySelector('[name="analytics"]').checked,
+      ads: dialog.querySelector('[name="ads"]').checked,
+    });
+  });
+</script>

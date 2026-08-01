@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { articleHref, categories } from "../data";
+
+interface Props {
+  article: CollectionEntry<"articles">;
+  featured?: boolean;
+}
+const { article, featured = false } = Astro.props;
+const category = categories[article.data.category];
+---
+
+<article class:list={["article-card", featured && "article-card--featured"]} data-search-card data-search-text={`${article.data.title} ${article.data.keywords.join(" ")}`.toLowerCase()}>
+  <a class="card-image" href={articleHref(article.id, article.data.category)} aria-label={`Leer ${article.data.title}`}>
+    <img src={article.data.image} alt="" width="720" height="460" loading={featured ? "eager" : "lazy"} />
+    <span class={`category-pill category-pill--${category.color}`}>{category.name}</span>
+  </a>
+  <div class="card-body">
+    <p class="card-meta"><span>{article.data.readTime} min de lectura</span><span aria-hidden="true">·</span><time datetime={article.data.date.toISOString()}>{article.data.date.toLocaleDateString("es-ES", { day: "numeric", month: "short" })}</time></p>
+    <h3><a href={articleHref(article.id, article.data.category)}>{article.data.title}</a></h3>
+    <p>{article.data.description}</p>
+    <a class="text-link" href={articleHref(article.id, article.data.category)}>Ver la solución <span aria-hidden="true">→</span></a>
+  </div>
+</article>

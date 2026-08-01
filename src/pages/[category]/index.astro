@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { categories, categoryKeys, type CategoryKey } from "../../data";
+
+export function getStaticPaths() {
+  return categoryKeys.map((category) => ({ params: { category }, props: { category } }));
+}
+interface Props { category: CategoryKey; }
+const { category } = Astro.props;
+const info = categories[category];
+const articles = (await getCollection("articles", ({ data }) => data.category === category))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title={`${info.name}: trucos y soluciones | SolucionesDeCasa`} description={info.description}>
+  <header class="page-hero">
+    <div class="narrow">
+      <span class="eyebrow">Guías para el día a día</span>
+      <h1>{info.name}</h1>
+      <p>{info.description} Explicaciones sin rodeos, con materiales, pasos, consejos y errores que conviene evitar.</p>
+    </div>
+  </header>
+  <section class="category-page">
+    <div class="container articles-grid">
+      {articles.map((article) => <ArticleCard article={article} />)}
+    </div>
+  </section>
+</BaseLayout>
